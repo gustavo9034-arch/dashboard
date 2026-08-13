@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel Escolar | 2026</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">Painel Escolar</div>
+
+        <nav>
+            <button class="menu-link active" data-target="inicio">
+                Visão geral
+            </button>
+
+            <button class="menu-link" data-target="alunos">
+                Alunos
+            </button>
+
+            <button class="menu-link" data-target="notas">
+                Notas
+            </button>
+
+            <button class="menu-link" data-target="turmas">
+                Turmas
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Ano letivo</span>
+            <strong>2026</strong>
+        </div>
+    </aside>
+
+
+    <main class="main">
+
+        <header id="inicio">
+            <div>
+                <h1>Desempenho dos alunos</h1>
+                <p>Resumo das notas, médias e situação das turmas.</p>
+            </div>
+
+            <div class="date" id="statusDados">
+                Carregando dados...
+            </div>
+        </header>
+
+
+        <section class="filters">
+
+            <div>
+                <label for="turma">Turma</label>
+                <select id="turma"></select>
+            </div>
+
+            <div>
+                <label for="materia">Matéria</label>
+
+                <select id="materia">
+                    <option value="Todas">Todas</option>
+                    <option value="Matemática">Matemática</option>
+                    <option value="Português">Português</option>
+                    <option value="História">História</option>
+                    <option value="Informática">Informática</option>
+                </select>
+            </div>
+
+            <button id="limparFiltros">
+                Limpar filtros
+            </button>
+
+        </section>
+
+
+        <section class="cards">
+
+            <article class="card total">
+                <p>Total de alunos</p>
+                <h2 id="totalAlunos">0</h2>
+            </article>
+
+            <article class="card media">
+                <p>Média geral</p>
+                <h2 id="mediaGeral">0,0</h2>
+            </article>
+
+            <article class="card aprovado">
+                <p>Aprovados</p>
+                <h2 id="aprovados">0</h2>
+            </article>
+
+            <article class="card recuperacao">
+                <p>Em recuperação</p>
+                <h2 id="recuperacao">0</h2>
+            </article>
+
+        </section>
+
+
+        <!-- NOTAS -->
+
+        <section class="charts" id="notas">
+
+            <article class="chart-box">
+                <h3>Média por matéria</h3>
+
+                <div class="chart-wrapper">
+                    <canvas id="materiasChart"></canvas>
+                </div>
+            </article>
+
+
+            <article class="chart-box">
+                <h3>Situação dos alunos</h3>
+
+                <div class="chart-wrapper">
+                    <canvas id="situacaoChart"></canvas>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- TURMAS -->
+
+        <section class="charts second-row" id="turmas">
+
+            <article class="chart-box">
+                <h3>Média por turma</h3>
+
+                <div class="chart-wrapper">
+                    <canvas id="turmaChart"></canvas>
+                </div>
+            </article>
+
+
+            <article class="chart-box">
+                <h3>Quantidade de alunos por turma</h3>
+
+                <div class="chart-wrapper">
+                    <canvas id="quantidadeChart"></canvas>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- ALUNOS -->
+
+        <section class="table-box" id="alunos">
+
+            <div class="table-title">
+                <h3>Lista de alunos</h3>
+                <span id="contadorTabela"></span>
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Aluno</th>
+                            <th>Turma</th>
+                            <th>Matemática</th>
+                            <th>Português</th>
+                            <th>História</th>
+                            <th>Informática</th>
+                            <th>Média</th>
+                            <th>Situação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaAlunos"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
